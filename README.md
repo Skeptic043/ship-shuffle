@@ -1,3 +1,5 @@
+![Ship Shuffle icon](https://raw.githubusercontent.com/Skeptic043/ship-shuffle/main/icon.png)
+
 # Ship Shuffle
 
 Randomize boat spawns for a different experience in a fresh save.
