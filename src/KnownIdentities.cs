@@ -113,6 +113,10 @@ namespace ShipShuffle
         internal static IslandHold IslandHoldFor(Identity destination) =>
             IslandHolds.FirstOrDefault(hold => hold.Island.Equals(destination));
 
+        internal static bool IsPortlessIsland(Identity destination) => IslandHoldFor(destination) != null;
+        internal static bool IsPortlessIslandName(string name) =>
+            IslandHolds.Any(hold => string.Equals(name, hold.Island.Name, StringComparison.Ordinal));
+
         internal static bool IsVanillaPort(Identity port) => VanillaPorts.Contains(port) || IslandHoldFor(port) != null;
 
         // Gold Rock City, Dragon Cliffs and Fort Aestrin hold up to

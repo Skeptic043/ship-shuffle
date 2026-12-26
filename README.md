@@ -33,6 +33,7 @@ After the first launch with the mod installed, you can adjust settings in `BepIn
 | Small boats | On | Include Small boats. |
 | Medium boats | On | Include Medium boats. |
 | Large boats | On | Include Large boats. |
+| Include islands without a port | Off | Allow boats to be shuffled to Isle of Clear Mind, Lion's Fang, Oracle Island and Pondering Peak. |
 | Multiple boats at shipyard ports | Off | Allow up to three participating boats at Gold Rock City, Dragon Cliffs and Fort Aestrin. |
 | Randomize remaining boats | On | Shuffle leftover boats among unchecked compatible destinations. |
 | Seed | `0` | Zero or negative numbers roll a new seed each new game. |

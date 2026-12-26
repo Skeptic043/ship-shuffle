@@ -62,7 +62,7 @@ namespace ShipShuffle
     internal sealed class SettingsChoice
     {
         internal string Name, Label;
-        internal bool Boat, Vanilla, Hidden, MixedOrigin;
+        internal bool Boat, Vanilla, Hidden, Portless, MixedOrigin;
         internal BoatSize? Size;
         internal int Instances = 1;
         internal string GroupLabel;
@@ -70,7 +70,9 @@ namespace ShipShuffle
         internal float SortLength;
 
         internal bool IsVisible(FleetSettings settings) => Boat ||
-            (Hidden ? settings.IncludeHiddenPorts : Vanilla || settings.IncludeModPorts);
+            (Hidden ? settings.IncludeHiddenPorts
+            : Portless ? settings.IncludePortlessIslands
+            : Vanilla || settings.IncludeModPorts);
 
         internal string DisabledReason(FleetSettings settings)
         {
@@ -85,6 +87,7 @@ namespace ShipShuffle
             else
             {
                 if (Hidden) return settings.IncludeHiddenPorts ? null : "Secret destinations are off";
+                if (Portless) return settings.IncludePortlessIslands ? null : "Islands without a port are off";
                 if (!Vanilla && !settings.IncludeModPorts) return "Mod ports are off";
             }
             return null;
@@ -124,10 +127,11 @@ namespace ShipShuffle
         private static bool UnavailablePortVisible(SelectionExclusions.Record record, FleetSettings settings)
         {
             // An unrecognized port record has no safe category or display name.
-            // Keep it out of the editor until both optional groups are enabled.
-            if (record.Name == null) return settings.IncludeHiddenPorts && settings.IncludeModPorts;
+            // Keep it out of the editor until optional groups are enabled.
+            if (record.Name == null) return settings.IncludeHiddenPorts && settings.IncludeModPorts && settings.IncludePortlessIslands;
             if (HiddenRecord(record)) return settings.IncludeHiddenPorts;
-            return settings.IncludeModPorts || KnownIdentities.VanillaPorts.Concat(KnownIdentities.IslandHolds.Select(hold => hold.Island))
+            if (KnownIdentities.IsPortlessIslandName(record.Name)) return settings.IncludePortlessIslands;
+            return settings.IncludeModPorts || KnownIdentities.VanillaPorts
                 .Any(port => string.Equals(port.Name, record.Name, StringComparison.Ordinal));
         }
 

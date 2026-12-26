@@ -11,6 +11,7 @@ namespace ShipShuffle
         internal bool AllowSmall = true;
         internal bool AllowMedium = true;
         internal bool AllowLarge = true;
+        internal bool IncludePortlessIslands;
         internal bool IncludeHiddenPorts;
         // Ports added by other mods (Bottleneck Is.) receive boats only when enabled.
         internal bool IncludeModPorts;
@@ -150,6 +151,8 @@ namespace ShipShuffle
                 if (port.Blocked) port.Reason = "blocked: keeps its native boat " + blocker.Label + " (" + blocker.Reason + ")";
                 else if (!port.HasSite) port.Reason = "no usable dock line: " + port.SiteReason;
                 else if (KnownIdentities.IsHiddenPort(port.Id) && !settings.IncludeHiddenPorts) port.Reason = "secret destinations are disabled";
+                else if (!KnownIdentities.IsHiddenPort(port.Id) && KnownIdentities.IsPortlessIsland(port.Id) && !settings.IncludePortlessIslands)
+                    port.Reason = "islands without a port are disabled";
                 else if (!port.Vanilla && !settings.IncludeModPorts) port.Reason = "mod-added port (IncludeModPorts is off)";
                 else if (settings.ExcludedPorts.Contains(port.Id.Name))
                 {

@@ -43,7 +43,8 @@ namespace ShipShuffle
                     {
                         Name = p.IdentityName, Label = p.DisplayName,
                         Vanilla = KnownIdentities.IsVanillaPort(p.Identity),
-                        Hidden = KnownIdentities.IsHiddenPort(p.Identity)
+                        Hidden = KnownIdentities.IsHiddenPort(p.Identity),
+                        Portless = p.Hold != null
                     };
                     SettingsPresentation.Port(row, p.Index, p.Hold);
                     return row;
@@ -76,6 +77,7 @@ namespace ShipShuffle
                 {
                     Name = first.Name, Label = first.Label, Boat = first.Boat,
                     Vanilla = members.All(m => m.Vanilla), Hidden = members.Any(m => m.Hidden),
+                    Portless = members.Any(m => m.Portless),
                     Size = members.All(m => m.Size == first.Size) ? first.Size : null,
                     Instances = members.Length, GroupLabel = first.GroupLabel, GroupOrder = first.GroupOrder,
                     SortLength = members.Max(m => m.SortLength),

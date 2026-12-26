@@ -21,6 +21,7 @@ namespace ShipShuffle
         internal readonly ConfigEntry<bool> AllowMedium;
         internal readonly ConfigEntry<bool> AllowLarge;
         internal readonly ConfigEntry<string> ExcludedBoats;
+        internal readonly ConfigEntry<bool> IncludePortlessIslands;
         internal readonly ConfigEntry<bool> IncludeHiddenPorts;
         internal readonly ConfigEntry<bool> IncludeModPorts;
         internal readonly ConfigEntry<string> ExcludedPorts;
@@ -48,6 +49,8 @@ namespace ShipShuffle
                 new ConfigDescription("Choose boats and destinations for future new games and newly added boats.", null,
                     new ConfigurationManagerAttributes { CustomDrawer = menu.Draw, Category = "Options", DispName = "Advanced", Order = 0,
                         HideSettingName = true, HideDefaultButton = true }));
+            IncludePortlessIslands = config.Bind("Ports", "IncludePortlessIslands", false,
+                Basic("Allow boats to be shuffled to islands without a port (Isle of Clear Mind, Lion's Fang, Oracle Island and Pondering Peak).", "Include islands without a port", 40));
             IncludeHiddenPorts = config.Bind("Ports", "IncludeHiddenPorts", false,
                 Hidden("Allow secret destinations through Advanced. Boats still need a compatible, clear placement."));
             IncludeModPorts = config.Bind("Ports", "IncludeModPorts", false,
@@ -72,7 +75,7 @@ namespace ShipShuffle
         {
             IncludeVanillaBoats = IncludeVanillaBoats.Value, IncludeModBoats = IncludeModBoats.Value,
             AllowSmall = AllowSmall.Value, AllowMedium = AllowMedium.Value, AllowLarge = AllowLarge.Value,
-            IncludeHiddenPorts = IncludeHiddenPorts.Value, IncludeModPorts = IncludeModPorts.Value,
+            IncludePortlessIslands = IncludePortlessIslands.Value, IncludeHiddenPorts = IncludeHiddenPorts.Value, IncludeModPorts = IncludeModPorts.Value,
             ExcludedBoats = SelectionExclusions.Parse(ExcludedBoats.Value, errors, "ExcludedBoats"),
             ExcludedPorts = SelectionExclusions.Parse(ExcludedPorts.Value, errors, "ExcludedPorts"),
             MultipleBoatsAtShipyards = MultipleBoatsAtShipyards.Value, RandomizeOverflowBoats = RandomizeOverflowBoats.Value
