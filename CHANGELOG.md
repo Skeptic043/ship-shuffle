@@ -4,7 +4,7 @@
 
 ### New
 
-- Added the `Include islands without a port` setting in the config to opt in to shuffling boats to islands without a port (thanks Dixit on Discord for the suggestion)
+- Added the `Include islands without a port` setting in the config to opt in to shuffling boats to islands without a port (thanks Dixit on Discord for letting me know I forgot to add this)
 
 ## 1.0.4
 
